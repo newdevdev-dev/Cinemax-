@@ -44,24 +44,22 @@ $seat_details = [];
 $ticket_prices = [];
 if (!empty($selected_seats)) {
     $placeholders = implode(',', array_fill(0, count($selected_seats), '?'));
-    $types = str_repeat('i', count($selected_seats)) . 'i';
-    $params = array_merge($selected_seats, [$showtime_id]);
-    
-    $seat_sql = "SELECT s.*, st.seat_type_name, st.surcharge 
-                 FROM seats s 
-                 JOIN seat_types st ON s.seat_type_id = st.seat_type_id 
+
+    $seat_sql = "SELECT s.*, st.seat_type_name, st.surcharge
+                 FROM seats s
+                 JOIN seat_types st ON s.seat_type_id = st.seat_type_id
                  WHERE s.seat_id IN ($placeholders) AND s.room_id = ? AND s.status=1";
     $s_stmt = $conn->prepare($seat_sql);
     $seat_params = array_map('intval', $selected_seats);
     $seat_params[] = (int)$showtime['room_id'];
-    $seat_types = str_repeat('i', count($selected_seats)) . 'i';
+    $seat_types = str_repeat('i', count($seat_params));
     $s_stmt->bind_param($seat_types, ...$seat_params);
     $s_stmt->execute();
     $s_res = $s_stmt->get_result();
     while ($seat = $s_res->fetch_assoc()) {
         $price = floatval($showtime['base_price']) + floatval($seat['surcharge']);
-            $ticket_total += $price;
-            $ticket_prices[(int)$seat['seat_id']] = $price;
+        $ticket_total += $price;
+        $ticket_prices[(int)$seat['seat_id']] = $price;
         $seat_details[] = $seat['seat_row'] . $seat['seat_number'] . " (" . $seat['seat_type_name'] . ")";
     }
 }
@@ -72,7 +70,7 @@ $food_details = [];
 foreach ($food_qtys as $pid => $qty) {
     $qty = intval($qty);
     if ($qty > 0) {
-        $f_stmt = $conn->prepare("SELECT * FROM foods WHERE product_id = ?");
+        $f_stmt = $conn->prepare("SELECT * FROM foods WHERE product_id = ? AND status = 1");
         $f_stmt->bind_param("i", $pid);
         $f_stmt->execute();
         $food = $f_stmt->get_result()->fetch_assoc();
@@ -106,7 +104,7 @@ if ($promo_code !== '') {
 $checkout_error = '';
 if (isset($_POST['confirm_payment'])) {
     $payment_method = trim($_POST['payment_method'] ?? 'Momo');
-    $allowed_methods = ['Momo','ZaloPay','Visa','Thẻ nội địa'];
+    $allowed_methods = ['Momo','ZaloPay','ShopeePay','Visa','Thẻ nội địa'];
     if (!in_array($payment_method,$allowed_methods,true)) $checkout_error='Phương thức thanh toán không hợp lệ.';
     elseif (!$selected_seats) $checkout_error='Đơn hàng chưa có ghế. Hãy quay lại chọn ghế.';
     elseif (count($ticket_prices) !== count(array_unique(array_map('intval',$selected_seats)))) $checkout_error='Ghế đã chọn không hợp lệ hoặc không còn trống.';
@@ -207,10 +205,11 @@ include 'header.php';
                 <select id="payment_method" name="payment_method" class="form-control">
                     <option value="Momo">Ví MoMo</option>
                     <option value="ZaloPay">ZaloPay</option>
+                    <option value="ShopeePay">ShopeePay</option>
                     <option value="Visa">Thẻ Quốc Tế (Visa/Master)</option>
                     <option value="Thẻ nội địa">Thẻ Ngân Hàng Nội Địa (ATM)</option>
                 </select>
-                <p>Đây là bản demo: đơn được lưu ở trạng thái “Chờ thanh toán”. Cổng thanh toán thật cần thông tin tích hợp của MoMo/ZaloPay/ngân hàng.</p>
+                <p>Đây là bản demo: đơn được lưu ở trạng thái “Chờ thanh toán”. Cổng thanh toán thật cần thông tin tích hợp của MoMo/ZaloPay/ShopeePay/ngân hàng.</p>
                 <?php if ($checkout_error !== ''): ?><p class="form-error"><?= e($checkout_error) ?></p><?php endif; ?>
                 <button type="submit" class="btn-red btn-block" style="padding: 12px; margin-top: 10px;">Tạo đơn đặt vé</button>
             </form>

@@ -247,8 +247,8 @@ CREATE TABLE `promotions` (
 --
 
 INSERT INTO `promotions` (`promo_code`, `promo_name`, `discount_percent`, `max_discount`, `start_date`, `end_date`, `status`) VALUES
-('ABC', '99', 1.00, 11000.00, '2026-11-04 02:04:00', '2026-12-04 18:08:00', 1),
 ('CHAOBANMOI', 'Giảm giá chào thành viên mới', 15.00, 50000.00, '2026-01-01 00:00:00', '2026-12-31 23:59:59', 1),
+('CINEMAX10', 'Ưu đãi tháng 12 giảm 10%', 10.00, 30000.00, '2026-12-01 00:00:00', '2027-01-31 23:59:59', 1),
 ('MOMO30', 'Ưu đãi thanh toán qua Ví MoMo', 20.00, 40000.00, '2026-05-01 00:00:00', '2026-07-31 23:59:59', 1),
 ('VIETCOMBANK', 'Ưu đãi thẻ ngân hàng VCB', 10.00, 25000.00, '2026-06-10 00:00:00', '2026-12-31 23:59:59', 1),
 ('VIP50', 'Mã độc quyền cho khách hàng VIP', 25.00, 100000.00, '2026-01-01 00:00:00', '2026-12-31 23:59:59', 1);

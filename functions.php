@@ -169,12 +169,20 @@ function poster_src(array $movie): string
     return poster_fallback($movie);
 }
 
-/** Ảnh món ăn (cột foods.image) trong assets/images/foods/; không có file thì trả về chuỗi rỗng. */
+/**
+ * Ảnh món ăn (cột foods.image). Ưu tiên uploads/foods/ (nơi admin upload),
+ * rồi đến assets/images/foods/; không có file thì trả về chuỗi rỗng.
+ */
 function food_src(array $food): string
 {
     $img = basename(trim((string)($food['image'] ?? '')));
-    if ($img !== '' && is_file(__DIR__ . '/assets/images/foods/' . $img)) {
-        return 'assets/images/foods/' . rawurlencode($img);
+    if ($img === '') {
+        return '';
+    }
+    foreach (['uploads/foods/', 'assets/images/foods/'] as $dir) {
+        if (is_file(__DIR__ . '/' . $dir . $img)) {
+            return $dir . rawurlencode($img);
+        }
     }
     return '';
 }
