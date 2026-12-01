@@ -64,7 +64,7 @@ $current_page = $_SERVER['REQUEST_URI'];
     <!-- CỘT 1: THANH SIDEBAR DỌC BÊN TRÁI -->
     <aside class="admin-sidebar text-white p-3 d-flex flex-column flex-shrink-0 shadow">
         <!-- Logo / Thương hiệu CineMax -->
-        <a href="/cinemax/admin/movies/index.php" class="d-flex align-items-center mb-3 text-white text-decoration-none px-2 pt-2">
+        <a href="<?= ADMIN_BASE ?>/movies/index.php" class="d-flex align-items-center mb-3 text-white text-decoration-none px-2 pt-2">
             <i class="bi bi-camera-reels-fill text-danger fs-3 me-2"></i>
             <span class="fs-5 fw-bold tracking-wide">CINEMAX ADMIN</span>
         </a>
@@ -73,33 +73,32 @@ $current_page = $_SERVER['REQUEST_URI'];
         <!-- Danh sách chức năng dọc -->
         <ul class="nav nav-pills flex-column mb-auto">
             <li class="nav-item">
-                <a href="/cinemax/admin/movies/index.php" class="nav-link <?= strpos($current_page, '/movies/') !== false ? 'active' : '' ?>">
+                <a href="<?= ADMIN_BASE ?>/movies/index.php" class="nav-link <?= strpos($current_page, '/movies/') !== false ? 'active' : '' ?>">
                     <i class="bi bi-film"></i> Quản lý Phim
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/cinemax/admin/rooms/index.php" class="nav-link <?= strpos($current_page, '/rooms/') !== false ? 'active' : '' ?>">
+                <a href="<?= ADMIN_BASE ?>/rooms/index.php" class="nav-link <?= strpos($current_page, '/rooms/') !== false ? 'active' : '' ?>">
                     <i class="bi bi-display"></i> Phòng & Ghế
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/cinemax/admin/showtimes/index.php" class="nav-link <?= strpos($current_page, '/showtimes/') !== false ? 'active' : '' ?>">
+                <a href="<?= ADMIN_BASE ?>/showtimes/index.php" class="nav-link <?= strpos($current_page, '/showtimes/') !== false ? 'active' : '' ?>">
                     <i class="bi bi-calendar3"></i> Lịch Chiếu
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/cinemax/admin/foods/index.php" class="nav-link <?= strpos($current_page, '/foods/') !== false ? 'active' : '' ?>">
+                <a href="<?= ADMIN_BASE ?>/foods/index.php" class="nav-link <?= strpos($current_page, '/foods/') !== false ? 'active' : '' ?>">
                     <i class="bi bi-cup-straw"></i> Bắp Nước
                 </a>
             </li>
-            <!-- Sửa từ /cinemax/admin/coupons/index.php thành: -->
 <li class="nav-item">
-    <a class="nav-link" href="/cinemax/admin/promotions/index.php">
+    <a class="nav-link" href="<?= ADMIN_BASE ?>/promotions/index.php">
         <i class="bi bi-ticket-perforated"></i> Khuyến Mãi & Voucher
     </a>
 </li>
             <li class="nav-item">
-                <a href="/cinemax/admin/bookings/index.php" class="nav-link <?= strpos($current_page, '/bookings/') !== false ? 'active' : '' ?>">
+                <a href="<?= ADMIN_BASE ?>/bookings/index.php" class="nav-link <?= strpos($current_page, '/bookings/') !== false ? 'active' : '' ?>">
                     <i class="bi bi-receipt"></i> Đơn Đặt Vé
                 </a>
             </li>
@@ -116,7 +115,7 @@ $current_page = $_SERVER['REQUEST_URI'];
                     <strong class="small"><?= htmlspecialchars($_SESSION['admin_user']['fullname'] ?? 'Admin') ?></strong>
                 </div>
             </div>
-            <a href="/cinemax/admin/logout.php" class="btn btn-outline-danger btn-sm w-100 mt-2" onclick="return confirm('Bạn có muốn đăng xuất?')">
+            <a href="<?= ADMIN_BASE ?>/logout.php" class="btn btn-outline-danger btn-sm w-100 mt-2" onclick="return confirm('Bạn có muốn đăng xuất?')">
                 <i class="bi bi-box-arrow-right me-1"></i> Đăng xuất
             </a>
         </div>
